@@ -1,12 +1,13 @@
-import React from "react";
-import App from "@/page/App";
-import theme from "@/config/theme";
-import ReactDOM from "react-dom/client";
-import { SnackbarProvider } from "notistack";
 import CssBaseline from "@mui/material/CssBaseline";
-import { ThemeProvider } from "@mui/material/styles";
 import GlobalStyles from "@mui/material/GlobalStyles";
+import { ThemeProvider } from "@mui/material/styles";
 import { StyledEngineProvider } from "@mui/material/styles";
+import { SnackbarProvider } from "notistack";
+import React from "react";
+import ReactDOM from "react-dom/client";
+
+import theme from "@/config/theme";
+import App from "@/page/App";
 
 ReactDOM.createRoot(document.body).render(
   <React.StrictMode>

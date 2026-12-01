@@ -1,5 +1,6 @@
-import z from "zod";
 import browser from "webextension-polyfill";
+import z from "zod";
+
 import { KEYS } from "@/config/storage-keys";
 import keywordsValidator, { type Keyword } from "@/validator/keywords";
 
@@ -27,10 +28,7 @@ export const setRestrictedKeywords = async (keywords: Keyword[]) => {
 export const listenBlockedKeywordChanges = (
   setKeywords: (v: string[] | ((prev: string[]) => string[])) => void,
 ) => {
-  const event = (
-    changes: Record<string, browser.Storage.StorageChange>,
-    area: string,
-  ) => {
+  const event = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
     if (area !== "local") return;
     if (changes[KEYWORDS_KEY]) {
       const v = (changes[KEYWORDS_KEY].newValue as Keyword[]) ?? [];

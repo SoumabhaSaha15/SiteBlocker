@@ -1,9 +1,10 @@
 import z from "zod";
+
 import { KEYS } from "@/config/storage-keys";
-import { sitesValidator } from "@/validator/sites";
-import { rulesArraySchema } from "@/validator/rules";
 import keywordValidator from "@/validator/keywords";
 import { redirectParser } from "@/validator/redirect";
+import { rulesArraySchema } from "@/validator/rules";
+import { sitesValidator } from "@/validator/sites";
 const importableSchema = z.codec(
   z.string(),
   z.strictObject({

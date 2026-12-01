@@ -1,17 +1,6 @@
-import z from "zod";
-import { type Sites } from "@/validator/sites";
 import Add from "@mui/icons-material/AddRounded";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { TransitionGroup } from "react-transition-group";
-import { useState, useEffect } from "react";
 import NotInterestedIcon from "@mui/icons-material/NotInterested";
-import {
-  blacklistSite,
-  getIcon,
-  getBlockedSites,
-  setBlockedSites,
-  listenBlockedSitesChanges,
-} from "@/utils/sites";
 import {
   Box,
   TextField,
@@ -27,6 +16,18 @@ import {
   Link,
   Collapse,
 } from "@mui/material";
+import { useState, useEffect } from "react";
+import { TransitionGroup } from "react-transition-group";
+import z from "zod";
+
+import {
+  blacklistSite,
+  getIcon,
+  getBlockedSites,
+  setBlockedSites,
+  listenBlockedSitesChanges,
+} from "@/utils/sites";
+import { type Sites } from "@/validator/sites";
 
 interface SiteListProps {
   sites: Sites;

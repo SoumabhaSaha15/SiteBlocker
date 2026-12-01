@@ -1,11 +1,8 @@
+import type { RuleEvaluatorFn } from "@/types/interfaces";
 // import { getRuleList } from "@/utils/rules";
 import { type RulesType } from "@/validator/rules";
-import type { RuleEvaluatorFn } from "@/types/interfaces";
 
-const RuleEvaluator = (
-  rules: RulesType[],
-  search: Set<string>,
-): RuleEvaluatorFn => {
+const RuleEvaluator = (rules: RulesType[], search: Set<string>): RuleEvaluatorFn => {
   // const rules = await getRuleList();
 
   return (url: URL) => {

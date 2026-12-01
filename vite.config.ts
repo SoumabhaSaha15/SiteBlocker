@@ -1,21 +1,30 @@
 import path from "path";
-import zip from "vite-plugin-zip-pack";
-import react from "@vitejs/plugin-react";
+
 import { crx } from "@crxjs/vite-plugin";
-import manifest from "./manifest.config.ts";
 import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import zip from "vite-plugin-zip-pack";
 import { defineConfig, lazyPlugins } from "vite-plus";
+
+import manifest from "./manifest.config.ts";
 import pkg from "./package.json" with { type: "json" };
 
 export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: {
+    semi: true,
+    singleQuote: false,
+    sortImports: {
+      ignoreCase: true,
+      order: "asc",
+    },
+  },
   lint: {
     plugins: ["oxc", "typescript", "unicorn"],
     jsPlugins: [
-      "eslint-plugin-prettier",
+      // "eslint-plugin-prettier",
       {
         name: "vite-plus",
         specifier: "vite-plus/oxlint-plugin",
@@ -29,7 +38,7 @@ export default defineConfig({
     },
     ignorePatterns: ["dist"],
     rules: {
-      "prettier/prettier": "error",
+      // "prettier/prettier": "error",
       "vite-plus/prefer-vite-plus-imports": "error",
     },
     overrides: [

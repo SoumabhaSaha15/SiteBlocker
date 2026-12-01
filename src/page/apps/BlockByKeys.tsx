@@ -1,16 +1,6 @@
-import Add from "@mui/icons-material/Add";
-import { useEffect, useState } from "react";
-import { enqueueSnackbar } from "notistack";
 import AbcIcon from "@mui/icons-material/Abc";
-import { type Keyword } from "@/validator/keywords";
-import { TransitionGroup } from "react-transition-group";
+import Add from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/RemoveCircleRounded";
-import {
-  getRestrictedKeywords,
-  addRestrictedKeywords,
-  listenBlockedKeywordChanges,
-  setRestrictedKeywords,
-} from "@/utils/keywords";
 import {
   Box,
   List,
@@ -25,7 +15,18 @@ import {
   ListItemAvatar,
   InputAdornment,
 } from "@mui/material";
+import { enqueueSnackbar } from "notistack";
+import { useEffect, useState } from "react";
+import { TransitionGroup } from "react-transition-group";
 import { prettifyError, ZodError } from "zod";
+
+import {
+  getRestrictedKeywords,
+  addRestrictedKeywords,
+  listenBlockedKeywordChanges,
+  setRestrictedKeywords,
+} from "@/utils/keywords";
+import { type Keyword } from "@/validator/keywords";
 
 function KeywordsView({ keywords }: { keywords: Keyword[] }) {
   return (
@@ -88,15 +89,12 @@ function KeywordsView({ keywords }: { keywords: Keyword[] }) {
                             });
                           })
                           .catch((error: unknown) => {
-                            enqueueSnackbar(
-                              `${prettifyError(error as ZodError)} deleted.`,
-                              {
-                                anchorOrigin: {
-                                  horizontal: "center",
-                                  vertical: "bottom",
-                                },
+                            enqueueSnackbar(`${prettifyError(error as ZodError)} deleted.`, {
+                              anchorOrigin: {
+                                horizontal: "center",
+                                vertical: "bottom",
                               },
-                            );
+                            });
                           });
                       }}
                       sx={{ borderRadius: 1 }}
@@ -112,10 +110,7 @@ function KeywordsView({ keywords }: { keywords: Keyword[] }) {
                   </ListItemAvatar>
                   <ListItemText
                     primary={
-                      <Typography
-                        variant="body2"
-                        className="font-medium truncate"
-                      >
+                      <Typography variant="body2" className="font-medium truncate">
                         {item}
                       </Typography>
                     }
@@ -204,10 +199,7 @@ export default function BlockByKeys() {
         variant="outlined"
         placeholder="xyz"
       />
-      <Divider
-        className="w-full max-w-160"
-        sx={{ borderColor: "divider", borderWidth: 1 }}
-      />
+      <Divider className="w-full max-w-160" sx={{ borderColor: "divider", borderWidth: 1 }} />
       <KeywordsView keywords={keywords} />
     </Box>
   );

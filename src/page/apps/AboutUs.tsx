@@ -1,5 +1,3 @@
-import { Fragment } from "react";
-import { getIcon } from "@/utils/sites";
 import EmailIcon from "@mui/icons-material/Email";
 import LanguageIcon from "@mui/icons-material/Language";
 import {
@@ -19,6 +17,9 @@ import {
   Chip,
   Link,
 } from "@mui/material";
+import { Fragment } from "react";
+
+import { getIcon } from "@/utils/sites";
 
 const PRIMARY_LINKS = [
   {
@@ -63,8 +64,7 @@ export default function AboutUs() {
               Soumabha Saha
             </Typography>
             <Typography variant="body2" color="text.secondary" className="mt-1">
-              Welcome to my site-blocker browser extension. My links are
-              provided below.
+              Welcome to my site-blocker browser extension. My links are provided below.
             </Typography>
           </CardContent>
 
@@ -133,10 +133,7 @@ export default function AboutUs() {
                 </ListItemAvatar>
                 <ListItemText
                   primary={
-                    <Typography
-                      variant="body2"
-                      className="font-medium truncate"
-                    >
+                    <Typography variant="body2" className="font-medium truncate">
                       {hostname}
                     </Typography>
                   }
@@ -153,10 +150,7 @@ export default function AboutUs() {
                 />
               </ListItem>
               {MY_LINKS.length - 1 !== index && (
-                <Divider
-                  component="li"
-                  sx={{ borderColor: "divider", width: "100%" }}
-                />
+                <Divider component="li" sx={{ borderColor: "divider", width: "100%" }} />
               )}
             </Fragment>
           );

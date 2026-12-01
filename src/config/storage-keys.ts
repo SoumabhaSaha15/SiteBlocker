@@ -10,6 +10,9 @@ export const KEYS = {
   contextMenuShortcut: "CONTEXT-MENU-OPTION",
 } as const;
 
-export const ALLOWED_KEYS: (
-  "LINK-STORE" | "REDIRECT-URL" | "KEYWORDS-STORE" | "RULES-STORE"
-)[] = [KEYS.blockedSites, KEYS.redirectUrl, KEYS.keywords, KEYS.rules];
+export const ALLOWED_KEYS: ("LINK-STORE" | "REDIRECT-URL" | "KEYWORDS-STORE" | "RULES-STORE")[] = [
+  KEYS.blockedSites,
+  KEYS.redirectUrl,
+  KEYS.keywords,
+  KEYS.rules,
+];

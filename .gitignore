@@ -1,4 +1,6 @@
 # Logs
+.agents
+.claude
 logs
 *.log
 npm-debug.log*

@@ -1,6 +1,7 @@
-import { RulesType } from "@/validator/rules";
 import browser from "webextension-polyfill";
+
 import { ALLOWED_KEYS, KEYS } from "@/config/storage-keys";
+import { RulesType } from "@/validator/rules";
 import importableSchema, { Importable } from "@/validator/sync";
 
 export const getSyncedData: () => Promise<Importable> = async () => {

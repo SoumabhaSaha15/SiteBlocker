@@ -1,15 +1,16 @@
+import DownloadIcon from "@mui/icons-material/Download";
+import UploadIcon from "@mui/icons-material/SyncRounded";
+import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import { useEffect, useState } from "react";
-import JsonView from "@uiw/react-json-view";
-import TabContext from "@mui/lab/TabContext";
-import { prettifyError, ZodError } from "zod";
-import { darkTheme } from "@uiw/react-json-view/dark";
-import DownloadIcon from "@mui/icons-material/Download";
-import { lightTheme } from "@uiw/react-json-view/light";
-import UploadIcon from "@mui/icons-material/SyncRounded";
-import { enqueueSnackbar, type SnackbarOrigin } from "notistack";
 import { Box, Tab, Paper, Button, useTheme, Typography } from "@mui/material";
+import JsonView from "@uiw/react-json-view";
+import { darkTheme } from "@uiw/react-json-view/dark";
+import { lightTheme } from "@uiw/react-json-view/light";
+import { enqueueSnackbar, type SnackbarOrigin } from "notistack";
+import { useEffect, useState } from "react";
+import { prettifyError, ZodError } from "zod";
+
 import { getSyncedData, downloadJSONFile, listenDataChanges, importDataAsJson } from "@/utils/sync";
 
 const ANCHOR_ORIGIN: SnackbarOrigin = {

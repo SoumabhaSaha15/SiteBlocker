@@ -1,5 +1,6 @@
-import { KEYS } from "@/config/storage-keys";
 import browser from "webextension-polyfill";
+
+import { KEYS } from "@/config/storage-keys";
 
 export async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder();
@@ -21,17 +22,13 @@ export async function getPasswordProtected(): Promise<boolean> {
   return result[PASSWORD_PROTECTED_KEY] === true;
 }
 
-export async function setPasswordProtected(
-  passwordProtected: boolean,
-): Promise<void> {
+export async function setPasswordProtected(passwordProtected: boolean): Promise<void> {
   await browser.storage.local.set({
     [PASSWORD_PROTECTED_KEY]: passwordProtected,
   });
 }
 
-export async function verifyAppPassword(
-  inputPassword: string,
-): Promise<boolean> {
+export async function verifyAppPassword(inputPassword: string): Promise<boolean> {
   const result = await browser.storage.local.get(PASSWORD_KEY);
   const storedHash = result[PASSWORD_KEY];
   if (!storedHash) return false;
@@ -39,13 +36,8 @@ export async function verifyAppPassword(
   return inputHash === storedHash;
 }
 
-export const listenProtectionChanges = (
-  setProtection: (v: boolean) => void,
-) => {
-  const event = (
-    changes: Record<string, browser.Storage.StorageChange>,
-    area: string,
-  ) => {
+export const listenProtectionChanges = (setProtection: (v: boolean) => void) => {
+  const event = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
     if (area !== "local") return;
     const change = changes[PASSWORD_PROTECTED_KEY];
     if (change) {

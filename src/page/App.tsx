@@ -1,19 +1,7 @@
-import { useEffect, useState } from "react";
-import MenuIcon from "@mui/icons-material/Menu";
-import DoneIcon from "@mui/icons-material/Done";
-import Typography from "@mui/material/Typography";
-import IconButton from "@mui/material/IconButton";
 import { zodResolver } from "@hookform/resolvers/zod";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import { TransitionGroup } from "react-transition-group";
-import { useSnackbar, type OptionsObject } from "notistack";
-import { AppList, MenuList, AppMap } from "@/page/apps/index";
-import { getSyncedData, downloadJSONFile } from "@/utils/sync";
+import DoneIcon from "@mui/icons-material/Done";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
-import PasswordInputField from "@/components/PasswordInputField";
-import { useForm, SubmitHandler, UseFormReset } from "react-hook-form";
-import { passwordSchema, type PasswordFormData } from "@/validator/password";
-import { getPasswordProtected, verifyAppPassword, listenProtectionChanges } from "@/utils/password";
+import MenuIcon from "@mui/icons-material/Menu";
 import {
   Box,
   List,
@@ -27,6 +15,19 @@ import {
   ListItemButton,
   CircularProgress,
 } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import Typography from "@mui/material/Typography";
+import { useSnackbar, type OptionsObject } from "notistack";
+import { useEffect, useState } from "react";
+import { useForm, SubmitHandler, UseFormReset } from "react-hook-form";
+import { TransitionGroup } from "react-transition-group";
+
+import PasswordInputField from "@/components/PasswordInputField";
+import { AppList, MenuList, AppMap } from "@/page/apps/index";
+import { getPasswordProtected, verifyAppPassword, listenProtectionChanges } from "@/utils/password";
+import { getSyncedData, downloadJSONFile } from "@/utils/sync";
+import { passwordSchema, type PasswordFormData } from "@/validator/password";
 
 const SNACK_OPTION: OptionsObject = {
   variant: "default",

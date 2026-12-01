@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
-import Save from "@mui/icons-material/Save";
 import { zodResolver } from "@hookform/resolvers/zod";
+import Save from "@mui/icons-material/Save";
 import { Box, Button, Typography } from "@mui/material";
-import PasswordInputField from "@/components/PasswordInputField";
-import { useForm, type SubmitHandler } from "react-hook-form";
 import { enqueueSnackbar, type OptionsObject } from "notistack";
-import { resetPasswordSchema, type ResetPasswordSchema } from "@/validator/password";
+import { useEffect, useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+
+import PasswordInputField from "@/components/PasswordInputField";
 import { setAppPassword, verifyAppPassword, getPasswordProtected } from "@/utils/password";
+import { resetPasswordSchema, type ResetPasswordSchema } from "@/validator/password";
 
 const SNACK_OPTION: OptionsObject = {
   variant: "default",

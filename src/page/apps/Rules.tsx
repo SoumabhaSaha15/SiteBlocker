@@ -1,22 +1,14 @@
-import Switch from "@/components/Switch";
-import { useSnackbar } from "notistack";
-import { getIcon } from "@/utils/sites";
-import Save from "@mui/icons-material/Save";
+import { zodResolver } from "@hookform/resolvers/zod";
+import DeleteIcon from "@mui/icons-material/Delete";
 import DoneIcon from "@mui/icons-material/Done";
 import EditIcon from "@mui/icons-material/Edit";
-import LinkIcon from "@mui/icons-material/Link";
-import DeleteIcon from "@mui/icons-material/Delete";
-import { zodResolver } from "@hookform/resolvers/zod";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { TransitionGroup } from "react-transition-group";
-import { useEffect, useState, Fragment, useId } from "react";
 import RuleIcon from "@mui/icons-material/FormatListBulleted";
-import { rulesSchema, type RulesType } from "@/validator/rules";
 import AddRuleIcon from "@mui/icons-material/FormatListBulletedAdd";
-import RemoveCircleTwoToneIcon from "@mui/icons-material/RemoveCircleTwoTone";
+import LinkIcon from "@mui/icons-material/Link";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNewTwoTone";
-import { saveRule, getRuleList, listenRulesChanges, deleteRule } from "@/utils/rules";
-import { useForm, Controller, type SubmitHandler, type UseFormReset } from "react-hook-form";
+import RemoveCircleTwoToneIcon from "@mui/icons-material/RemoveCircleTwoTone";
+import Save from "@mui/icons-material/Save";
 import {
   Box,
   Fab,
@@ -38,6 +30,15 @@ import {
   ListItemText,
   ListItemAvatar,
 } from "@mui/material";
+import { useSnackbar } from "notistack";
+import { useEffect, useState, Fragment, useId } from "react";
+import { useForm, Controller, type SubmitHandler, type UseFormReset } from "react-hook-form";
+import { TransitionGroup } from "react-transition-group";
+
+import Switch from "@/components/Switch";
+import { saveRule, getRuleList, listenRulesChanges, deleteRule } from "@/utils/rules";
+import { getIcon } from "@/utils/sites";
+import { rulesSchema, type RulesType } from "@/validator/rules";
 
 const EMPTY_RULE: RulesType = {
   blocked: false,

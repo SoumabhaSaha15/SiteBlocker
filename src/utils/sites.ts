@@ -1,19 +1,13 @@
-import { KEYS } from "@/config/storage-keys";
 import browser from "webextension-polyfill";
-import {
-  sitesValidator,
-  siteParser,
-  type Sites,
-  type Site,
-} from "@/validator/sites";
+
+import { KEYS } from "@/config/storage-keys";
+import { sitesValidator, siteParser, type Sites, type Site } from "@/validator/sites";
 
 const LINK_KEYS = KEYS.blockedSites;
 const ICON_SIZE = 64;
 
-export const getIcon: (origin: string, size?: number) => string = (
-  origin,
-  size = ICON_SIZE,
-) => `https://www.google.com/s2/favicons?domain=${origin}&sz=${size}`;
+export const getIcon: (origin: string, size?: number) => string = (origin, size = ICON_SIZE) =>
+  `https://www.google.com/s2/favicons?domain=${origin}&sz=${size}`;
 
 export const getBlockedSites: () => Promise<Sites> = async () => {
   const result = await browser.storage.local.get({ [LINK_KEYS]: [] });
@@ -41,10 +35,7 @@ export const setBlockedSites: (urls: Sites) => Promise<void> = async (urls) => {
 export const listenBlockedSitesChanges = (
   setSites: (v: string[] | ((prev: string[]) => string[])) => void,
 ) => {
-  const event = (
-    changes: Record<string, browser.Storage.StorageChange>,
-    area: string,
-  ) => {
+  const event = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
     if (area !== "local") return;
     if (changes[LINK_KEYS]) {
       const v = (changes[LINK_KEYS].newValue as Sites) ?? [];

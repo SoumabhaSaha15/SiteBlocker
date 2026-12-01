@@ -1,13 +1,14 @@
 import browser from "webextension-polyfill";
+
 import { KEYS } from "@/config/storage-keys";
-import { type Sites } from "@/validator/sites";
-import createKeywordSet from "@/helper/search-set";
-import { type RulesType } from "@/validator/rules";
-import RuleEvaluator from "@/evaluator/rule-evaluator";
-import type { ResolvedResult } from "@/types/interfaces";
-import KeywordsEvaluator from "@/evaluator/keyword-evaluator";
 import BlacklistEvaluator from "@/evaluator/blacklist-evaluator";
+import KeywordsEvaluator from "@/evaluator/keyword-evaluator";
+import RuleEvaluator from "@/evaluator/rule-evaluator";
+import createKeywordSet from "@/helper/search-set";
+import type { ResolvedResult } from "@/types/interfaces";
 import { Keyword } from "@/validator/keywords";
+import { type RulesType } from "@/validator/rules";
+import { type Sites } from "@/validator/sites";
 
 const ResolveSite = async (url: string): Promise<ResolvedResult> => {
   const requestedUrl = new URL(url);
@@ -16,16 +17,11 @@ const ResolveSite = async (url: string): Promise<ResolvedResult> => {
     [KEYS.keywords]: [],
     [KEYS.blockedSites]: [],
   });
-  const blacklistCheck = BlacklistEvaluator(
-    new Set(result[KEYS.blockedSites] as Sites),
-  );
+  const blacklistCheck = BlacklistEvaluator(new Set(result[KEYS.blockedSites] as Sites));
   const blacklistResult = blacklistCheck(requestedUrl);
   if (blacklistResult.blocked) return blacklistResult;
   const search = createKeywordSet(requestedUrl.searchParams);
-  const keywordCheck = KeywordsEvaluator(
-    result[KEYS.keywords] as Keyword[],
-    search,
-  );
+  const keywordCheck = KeywordsEvaluator(result[KEYS.keywords] as Keyword[], search);
   const keywordResult = keywordCheck(requestedUrl);
   if (keywordResult.blocked) return keywordResult;
   const ruleCheck = RuleEvaluator(result[KEYS.rules] as RulesType[], search);

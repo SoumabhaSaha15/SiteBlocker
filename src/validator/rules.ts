@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import keywordValidator from "@/validator/keywords";
 export const rulesSchema = z.strictObject({
   isActive: z.boolean(),

@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "crxjs": {
+      "source": "samber/cc-skills",
+      "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+      "sourceType": "github",
+      "skillPath": "skills/crxjs/SKILL.md",
+      "computedHash": "4d52fc800567b88cd39f8c57db8963bc62075e5c9d1060b1e2569c761b1c6628"
+    },
+    "material-ui-tailwind": {
+      "source": "mui/material-ui",
+      "commit": "5855b60ccd5c4f901de0203fe6bee5f53c4a902d",
+      "sourceType": "github",
+      "skillPath": "skills/material-ui-tailwind/SKILL.md",
+      "computedHash": "048fe2035ac315249fbbe70df1fbcf1c16234efd66a52d17e46942b483efad4d"
+    },
+    "material-ui-theming": {
+      "source": "mui/material-ui",
+      "commit": "5855b60ccd5c4f901de0203fe6bee5f53c4a902d",
+      "sourceType": "github",
+      "skillPath": "skills/material-ui-theming/SKILL.md",
+      "computedHash": "b3180bb67516fd055dc1c53536e95ee14f16e73bf400e5d08ceddacff3dff3c1"
+    }
+  }
+}

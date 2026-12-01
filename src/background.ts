@@ -1,10 +1,11 @@
 import browser from "webextension-polyfill";
+
 import { KEYS } from "@/config/storage-keys";
-import { blacklistSite } from "@/utils/sites";
-import { getRedirect } from "@/utils/redirect";
 import ResolveSite from "@/helper/resolve-site";
-import { getWorkingStatus } from "@/utils/blocker";
 import type { ResolvedResult } from "@/types/interfaces";
+import { getWorkingStatus } from "@/utils/blocker";
+import { getRedirect } from "@/utils/redirect";
+import { blacklistSite } from "@/utils/sites";
 
 browser.runtime.onInstalled.addListener((details) => {
   if (details.reason === "install") {

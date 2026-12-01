@@ -1,4 +1,5 @@
 import browser from "webextension-polyfill";
+
 import { KEYS } from "@/config/storage-keys";
 import { redirectParser, type Redirect } from "@/validator/redirect";
 
@@ -18,14 +19,9 @@ export const setRedirect: (url: Redirect) => Promise<void> = async (url) => {
 };
 
 export const listenRedirectChanges = (
-  setRedirect: (
-    v: Redirect | null | ((prev: Redirect | null) => Redirect | null),
-  ) => void,
+  setRedirect: (v: Redirect | null | ((prev: Redirect | null) => Redirect | null)) => void,
 ) => {
-  const event = (
-    changes: Record<string, browser.Storage.StorageChange>,
-    area: string,
-  ) => {
+  const event = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
     if (area !== "local") return;
     if (changes[REDIRECT_KEY]) {
       const v = (changes[REDIRECT_KEY].newValue as Redirect) ?? null;

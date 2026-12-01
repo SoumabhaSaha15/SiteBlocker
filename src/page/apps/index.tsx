@@ -1,22 +1,23 @@
-import Sync from "./Sync";
-import React from "react";
-import Rules from "./Rules";
-import AboutUs from "./AboutUs";
-import Password from "./Password";
-import Home from "./BlockedSites";
-import Redirect from "./Redirect";
-import ExtraConfig from "./Settings";
-import ActiveHours from "./ActiveHours";
-import BlockByKeys from "./BlockByKeys";
-import Avatar from "@mui/material/Avatar";
 import AbcIcon from "@mui/icons-material/Abc";
-import SyncIcon from "@mui/icons-material/Sync";
+import BulletedIcon from "@mui/icons-material/FormatListBulleted";
 import LockIcon from "@mui/icons-material/Lock";
-import RepeatIcon from "@mui/icons-material/Repeat";
-import SettingsIcon from "@mui/icons-material/Settings";
 // import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import NotInterestedIcon from "@mui/icons-material/NotInterested";
-import BulletedIcon from "@mui/icons-material/FormatListBulleted";
+import RepeatIcon from "@mui/icons-material/Repeat";
+import SettingsIcon from "@mui/icons-material/Settings";
+import SyncIcon from "@mui/icons-material/Sync";
+import Avatar from "@mui/material/Avatar";
+import React from "react";
+
+import AboutUs from "./AboutUs";
+import ActiveHours from "./ActiveHours";
+import BlockByKeys from "./BlockByKeys";
+import Home from "./BlockedSites";
+import Password from "./Password";
+import Redirect from "./Redirect";
+import Rules from "./Rules";
+import ExtraConfig from "./Settings";
+import Sync from "./Sync";
 
 export enum AppList {
   HOME,
@@ -42,14 +43,7 @@ export const MenuList = [
   { name: "Password", icon: <LockIcon />, appKey: AppList.PASSWORD },
   {
     name: "About us",
-    icon: (
-      <Avatar
-        alt="Soumabha Saha"
-        src="/icon.svg"
-        className="size-6"
-        variant="rounded"
-      />
-    ),
+    icon: <Avatar alt="Soumabha Saha" src="/icon.svg" className="size-6" variant="rounded" />,
     appKey: AppList.ABOUT_US,
   },
 ];

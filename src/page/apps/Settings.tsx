@@ -1,35 +1,9 @@
-import Switch from "@/components/Switch";
-import { useState, useEffect } from "react";
-import DoneIcon from "@mui/icons-material/Done";
-import PasswordIcon from "@mui/icons-material/Lock";
 import { zodResolver } from "@hookform/resolvers/zod";
-import SecurityIcon from "@mui/icons-material/Security";
+import DoneIcon from "@mui/icons-material/Done";
 import ExtensionIcon from "@mui/icons-material/Extension";
-import { type OptionsObject, enqueueSnackbar } from "notistack";
-import PasswordInputField from "@/components/PasswordInputField";
+import PasswordIcon from "@mui/icons-material/Lock";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNewTwoTone";
-import {
-  getContextMenuStatus,
-  setContextMenuStatus,
-  listenContextMenuStatusChanges,
-  getExtensionPageBlockStatus,
-  setExtensionPageBlockStatus,
-  listenExtensionPageBlockStatusChanges,
-} from "@/utils/settings";
-import { useForm, type SubmitHandler, type UseFormReset } from "react-hook-form";
-import { passwordSetupSchema, type PasswordSetupFormData } from "@/validator/password";
-import {
-  getWorkingStatus,
-  setWorkingStatus,
-  type WorkingStatus,
-  listenStatusChanges,
-} from "@/utils/blocker";
-import {
-  getPasswordProtected,
-  listenProtectionChanges,
-  setAppPassword,
-  setPasswordProtected,
-} from "@/utils/password";
+import SecurityIcon from "@mui/icons-material/Security";
 import {
   Box,
   List,
@@ -45,6 +19,33 @@ import {
   DialogActions,
   ListItemAvatar,
 } from "@mui/material";
+import { type OptionsObject, enqueueSnackbar } from "notistack";
+import { useState, useEffect } from "react";
+import { useForm, type SubmitHandler, type UseFormReset } from "react-hook-form";
+
+import PasswordInputField from "@/components/PasswordInputField";
+import Switch from "@/components/Switch";
+import {
+  getWorkingStatus,
+  setWorkingStatus,
+  type WorkingStatus,
+  listenStatusChanges,
+} from "@/utils/blocker";
+import {
+  getPasswordProtected,
+  listenProtectionChanges,
+  setAppPassword,
+  setPasswordProtected,
+} from "@/utils/password";
+import {
+  getContextMenuStatus,
+  setContextMenuStatus,
+  listenContextMenuStatusChanges,
+  getExtensionPageBlockStatus,
+  setExtensionPageBlockStatus,
+  listenExtensionPageBlockStatusChanges,
+} from "@/utils/settings";
+import { passwordSetupSchema, type PasswordSetupFormData } from "@/validator/password";
 
 const SNACK_OPTION: OptionsObject = {
   variant: "default",
